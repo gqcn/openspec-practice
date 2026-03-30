@@ -1,0 +1,34 @@
+.buildpath
+.hgignore.swp
+.project
+.orig
+.swp
+.idea/
+.settings/
+.vscode/
+**/.DS_Store
+assets/
+.aiprompt.zh.md
+temp/
+
+
+# Backend
+apps/lina-core/temp/
+
+# Frontend
+**/node_modules/
+**/dist/
+**/dist.zip
+**/.turbo/
+
+# Testing
+.playwright-cli/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.tar.zst
+
+# Build artifacts
+*.exe
+*.test
+*.out
