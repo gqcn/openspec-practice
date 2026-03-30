@@ -9,8 +9,8 @@
 After creating the SQL file, run `make init` and `make mock` to apply, then run `make dao` to generate DAO/DO/Entity files.
 
 **Files**:
-- `apps/lina-core/manifest/sql/v0.8.0.sql` (create)
-- `apps/lina-core/manifest/sql/mock-data/06_mock_configs.sql` (create)
+- `apps/practice-core/manifest/sql/v0.8.0.sql` (create)
+- `apps/practice-core/manifest/sql/mock-data/06_mock_configs.sql` (create)
 
 ---
 
@@ -30,7 +30,7 @@ Endpoints:
 After creating API files, run `make ctrl` to generate controller skeletons.
 
 **Files**:
-- `apps/lina-core/api/config/v1/*.go` (create, 7 files)
+- `apps/practice-core/api/config/v1/*.go` (create, 7 files)
 
 ---
 
@@ -48,7 +48,7 @@ Methods to implement:
 - `Export()` — generate Excel file
 
 **Files**:
-- `apps/lina-core/internal/service/sysconfig/sysconfig.go` (create)
+- `apps/practice-core/internal/service/sysconfig/sysconfig.go` (create)
 
 ---
 
@@ -57,8 +57,8 @@ Methods to implement:
 **Description**: Fill in the auto-generated controller skeletons (from `make ctrl`) with service calls. Register the controller in `cmd_http.go` route bindings.
 
 **Files**:
-- `apps/lina-core/internal/controller/config/*.go` (edit auto-generated files)
-- `apps/lina-core/internal/cmd/cmd_http.go` (edit — add import and Bind)
+- `apps/practice-core/internal/controller/config/*.go` (edit auto-generated files)
+- `apps/practice-core/internal/cmd/cmd_http.go` (edit — add import and Bind)
 
 ---
 
@@ -67,8 +67,8 @@ Methods to implement:
 **Description**: Create TypeScript API functions and type definitions for config module following dict API pattern.
 
 **Files**:
-- `apps/lina-vben/apps/web-antd/src/api/system/config/index.ts` (create — API functions)
-- `apps/lina-vben/apps/web-antd/src/api/system/config/model.d.ts` (create — type definitions)
+- `apps/practice-vben/apps/web-antd/src/api/system/config/index.ts` (create — API functions)
+- `apps/practice-vben/apps/web-antd/src/api/system/config/model.d.ts` (create — type definitions)
 
 ---
 
@@ -86,9 +86,9 @@ Search form: 参数名称(Input), 参数键名(Input), 创建时间(RangePicker)
 Toolbar: 导出, 批量删除, 新增
 
 **Files**:
-- `apps/lina-vben/apps/web-antd/src/views/system/config/index.vue` (create)
-- `apps/lina-vben/apps/web-antd/src/views/system/config/config-modal.vue` (create)
-- `apps/lina-vben/apps/web-antd/src/views/system/config/data.ts` (create)
+- `apps/practice-vben/apps/web-antd/src/views/system/config/index.vue` (create)
+- `apps/practice-vben/apps/web-antd/src/views/system/config/config-modal.vue` (create)
+- `apps/practice-vben/apps/web-antd/src/views/system/config/data.ts` (create)
 
 ---
 
@@ -97,7 +97,7 @@ Toolbar: 导出, 批量删除, 新增
 **Description**: Add config management route to the system routes module.
 
 **Files**:
-- `apps/lina-vben/apps/web-antd/src/router/routes/modules/system.ts` (edit — add ConfigManagement route)
+- `apps/practice-vben/apps/web-antd/src/router/routes/modules/system.ts` (edit — add ConfigManagement route)
 
 ---
 

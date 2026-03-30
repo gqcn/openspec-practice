@@ -1,6 +1,6 @@
 ## Context
 
-Lina 系统目前缺少运行时可配置的参数管理能力。本次变更新增参数设置模块（`sys_config`），实现键值对形式的系统参数 CRUD 管理。
+OpenSpec-Practice 系统目前缺少运行时可配置的参数管理能力。本次变更新增参数设置模块（`sys_config`），实现键值对形式的系统参数 CRUD 管理。
 
 现有项目已有成熟的模块实现模式（以 `dict` 模块为参考），前后端均有统一的分层架构：
 - 后端：API 定义 → Controller → Service → DAO

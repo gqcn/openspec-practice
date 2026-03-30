@@ -13,7 +13,7 @@ temp/
 
 
 # Backend
-apps/lina-core/temp/
+apps/practice-core/temp/
 
 # Frontend
 **/node_modules/

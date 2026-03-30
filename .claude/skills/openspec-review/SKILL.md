@@ -45,7 +45,7 @@ Read `CLAUDE.md` to load all specifications. This is the single source of truth.
 
 ### 3. Backend Code Review
 
-**Trigger**: Changes to files under `apps/lina-core` directory
+**Trigger**: Changes to files under `apps/practice-core` directory
 
 1. Invoke `goframe-v2` skill for GoFrame framework conventions
 2. Check against `CLAUDE.md` backend code specifications

@@ -119,7 +119,7 @@
 #### Scenario: 部门选择字段
 - **WHEN** 打开用户编辑抽屉
 - **THEN** 表单中包含部门字段（TreeSelect 组件）
-- **THEN** TreeSelect 显示完整部门路径（如 "Lina科技 / 研发部门"）
+- **THEN** TreeSelect 显示完整部门路径（如 "OpenSpec科技 / 研发部门"）
 - **THEN** 支持搜索、展开全部节点
 
 #### Scenario: 岗位联动选择

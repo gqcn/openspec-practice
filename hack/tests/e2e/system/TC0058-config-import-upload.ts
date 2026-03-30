@@ -9,7 +9,7 @@ const xlsxReadFile = (XLSX as any).readFile || (XLSX as any).default?.readFile;
 const xlsxUtils = (XLSX as any).utils || (XLSX as any).default?.utils;
 
 test.describe('TC0058 参数设置导入完整流程', () => {
-  const tempDir = '/tmp/lina-e2e-config-import';
+  const tempDir = '/tmp/practice-e2e-config-import';
 
   // Test config keys with unique suffix
   const testKeyPrefix = `e2e.test.config.${Date.now()}`;

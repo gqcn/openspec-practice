@@ -1,6 +1,6 @@
 ## Why
 
-Lina 管理后台系统需要从零开始搭建。作为第一个迭代（Change 1），需要完成项目基础架构初始化、用户认证体系和用户管理功能，为后续所有业务模块提供可运行的基础平台。
+OpenSpec-Practice 管理后台系统需要从零开始搭建。作为第一个迭代（Change 1），需要完成项目基础架构初始化、用户认证体系和用户管理功能，为后续所有业务模块提供可运行的基础平台。
 
 ## What Changes
 
@@ -26,8 +26,8 @@ Lina 管理后台系统需要从零开始搭建。作为第一个迭代（Change
 
 ## Impact
 
-- 新增前端项目 `apps/lina-vben/`（Vben5 monorepo 结构）
-- 新增后端项目 `apps/lina-core/`（GoFrame v2 标准结构）
+- 新增前端项目 `apps/practice-vben/`（Vben5 monorepo 结构）
+- 新增后端项目 `apps/practice-core/`（GoFrame v2 标准结构）
 - 新增数据库表：`sys_user`
 - 新增 API 端点：认证相关（登录/登出）、用户 CRUD
 - 新增 E2E 测试：Playwright 测试用例

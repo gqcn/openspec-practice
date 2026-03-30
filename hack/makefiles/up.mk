@@ -1,5 +1,5 @@
-# Lina Git Target
-# ================
+# OpenSpec-Practice Git Target
+# ============================
 
 ## up: AI生成commit message并推送 [m=模型名]
 .PHONY: up

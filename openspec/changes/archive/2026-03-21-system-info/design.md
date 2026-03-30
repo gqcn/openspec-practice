@@ -1,6 +1,6 @@
 ## Context
 
-当前 Lina 系统已完成用户管理、部门管理、岗位管理、字典管理、通知公告、操作日志等核心业务模块（v0.1.0 ~ v0.4.0）。系统缺乏自身的元信息展示能力——管理员无法查看 API 文档、系统运行状态、技术栈信息。
+当前 OpenSpec-Practice 系统已完成用户管理、部门管理、岗位管理、字典管理、通知公告、操作日志等核心业务模块（v0.1.0 ~ v0.4.0）。系统缺乏自身的元信息展示能力——管理员无法查看 API 文档、系统运行状态、技术栈信息。
 
 后端 GoFrame 框架已自动在 `/api.json` 暴露 OpenAPI v3 规范文件，前端基于 Vben5 + Ant Design Vue。Vben5 框架自带 `<About />` 组件可作为系统信息页面的样式参考。
 
@@ -47,7 +47,7 @@
 
 **替代方案**:
 - 嵌入 playground 构建产物：6.2MB 原始文件，增加后端体积
-- Lina 菜单 + iframe 子页面：需 fork 修改 playground 源码，维护成本高
+- OpenSpec-Practice 菜单 + iframe 子页面：需 fork 修改 playground 源码，维护成本高
 
 **理由**: vben.pro 未设置 X-Frame-Options 限制，可正常嵌入。零体积增加，零维护成本。加载失败时展示友好错误页面，用户体验可接受。
 
