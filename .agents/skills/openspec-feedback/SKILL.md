@@ -184,7 +184,7 @@ grep -r "api/user" hack/tests/e2e --include="*.ts" -l
 Announce:
 ```
 ### Impact Analysis for FB-X
-- Modified: apps/lina-core/internal/controller/menu.go
+- Modified: apps/practice-core/internal/controller/menu.go
 - Affected modules: menu management
 - Regression tests: TC0005-menu-tree.ts, TC0006-menu-crud.ts
 ```

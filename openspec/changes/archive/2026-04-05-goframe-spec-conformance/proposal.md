@@ -25,5 +25,5 @@
 
 - `openspec/specs/` 主规范文件结构和部分历史规范内容需要整理
 - `openspec/changes/` 的归档流程和变更工件需要按当前 schema 校正
-- `apps/lina-core/api/`、`apps/lina-core/internal/controller/`、`apps/lina-core/internal/service/` 会有批量规范整改
-- 若接口路径或绑定方式发生调整，`apps/lina-vben/` 与 `hack/tests/` 中相关调用和测试需要同步更新
+- `apps/practice-core/api/`、`apps/practice-core/internal/controller/`、`apps/practice-core/internal/service/` 会有批量规范整改
+- 若接口路径或绑定方式发生调整，`apps/practice-vben/` 与 `hack/tests/` 中相关调用和测试需要同步更新

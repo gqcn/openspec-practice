@@ -153,7 +153,7 @@
 #### Scenario: 初始化岗位数据
 - **WHEN** 执行 v0.2.0 数据库迁移脚本
 - **THEN** 创建以下岗位数据：
-  - 总经理（code: CEO，dept: Lina科技，sort: 1）
+  - 总经理（code: CEO，dept: Practice科技，sort: 1）
   - 技术总监（code: CTO，dept: 研发部门，sort: 2）
   - 项目经理（code: PM，dept: 研发部门，sort: 3）
   - 开发工程师（code: DEV，dept: 研发部门，sort: 4）

@@ -9,7 +9,7 @@ const xlsxReadFile = (XLSX as any).readFile || (XLSX as any).default?.readFile;
 const xlsxUtils = (XLSX as any).utils || (XLSX as any).default?.utils;
 
 test.describe('TC0054 字典管理导入完整流程', () => {
-  const tempDir = '/tmp/lina-e2e-dict-import';
+  const tempDir = '/tmp/practice-e2e-dict-import';
 
   // Test data with unique suffix
   const testTypePrefix = `e2e_test_dict_${Date.now()}`;

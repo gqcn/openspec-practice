@@ -1,10 +1,10 @@
 ## ADDED Requirements
 
 ### Requirement: 插件目录与清单契约统一
-系统 SHALL 为所有插件提供统一的目录结构与清单契约。源码插件 MUST 放置在 `apps/lina-plugins/<plugin-id>/` 目录下；运行时 `package` 与 `wasm` 插件 MUST 能解析出与源码插件等价的 manifest 信息。
+系统 SHALL 为所有插件提供统一的目录结构与清单契约。源码插件 MUST 放置在 `apps/practice-plugins/<plugin-id>/` 目录下；运行时 `package` 与 `wasm` 插件 MUST 能解析出与源码插件等价的 manifest 信息。
 
 #### Scenario: 发现源码插件目录
-- **WHEN** 宿主扫描 `apps/lina-plugins/` 下的插件目录
+- **WHEN** 宿主扫描 `apps/practice-plugins/` 下的插件目录
 - **THEN** 仅将包含合法清单文件的目录识别为插件
 - **AND** 每个插件的 `plugin-id` 在宿主范围内唯一
 - **AND** 清单中包含交付方式、运行方式、前端接入模式、资源声明与宿主扩展声明
@@ -24,7 +24,7 @@
 系统 SHALL 为插件提供可审计的生命周期状态机，并按源码插件与运行时插件区分生命周期语义。
 
 #### Scenario: 源码插件随宿主编译集成
-- **WHEN** 宿主编译源码插件所在的源码树并生成 Lina 二进制
+- **WHEN** 宿主编译源码插件所在的源码树并生成 Practice 二进制
 - **THEN** 源码插件的后端 Go 代码与宿主源码一起完成编译
 - **AND** 源码插件在插件注册表中视为已集成，不需要额外安装步骤
 - **AND** 管理员只需要管理源码插件的启用与禁用状态

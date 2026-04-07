@@ -5,7 +5,7 @@
 
 #### Scenario: 扫描源码插件并生成注册表
 - **WHEN** 宿主执行后端或前端构建流程
-- **THEN** 宿主扫描 `apps/lina-plugins/` 下所有合法源码插件
+- **THEN** 宿主扫描 `apps/practice-plugins/` 下所有合法源码插件
 - **AND** 生成后端静态注册表与前端插件清单
 - **AND** 缺少必需入口或 manifest 不合法的插件会阻止对应注册表生成
 

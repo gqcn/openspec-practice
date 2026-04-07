@@ -6,13 +6,13 @@
 
 ## 2. 后端 GoFrame 合规整改
 
-- [x] 2.1 审计 `apps/lina-core/internal/controller/` 与 `apps/lina-core/internal/service/` 中的 GoFrame 规范违规项
+- [x] 2.1 审计 `apps/practice-core/internal/controller/` 与 `apps/practice-core/internal/service/` 中的 GoFrame 规范违规项
 - [x] 2.2 修复生产代码中的手写软删除过滤、非推荐 ORM 用法和依赖注入问题
 - [x] 2.3 补齐导出方法、结构体和关键字段的规范注释
 
 ## 3. API 合同一致性整改
 
-- [ ] 3.1 统一 `apps/lina-core/api/` 中的 REST 方法、路径参数风格和参数绑定方式
+- [ ] 3.1 统一 `apps/practice-core/api/` 中的 REST 方法、路径参数风格和参数绑定方式
 - [x] 3.2 补齐 API DTO 的 `dc` / `eg` 标签并修正文档不一致项
 - [x] 3.3 若接口合同有变更，同步更新前端调用和相关 E2E 用例
 

@@ -14,7 +14,7 @@ const pluginID = "plugin-demo";
 const mysqlBin = process.env.E2E_MYSQL_BIN ?? "mysql";
 const mysqlUser = process.env.E2E_DB_USER ?? "root";
 const mysqlPassword = process.env.E2E_DB_PASSWORD ?? "12345678";
-const mysqlDatabase = process.env.E2E_DB_NAME ?? "lina";
+const mysqlDatabase = process.env.E2E_DB_NAME ?? "practice";
 
 type PluginListItem = {
   id: string;
@@ -389,7 +389,7 @@ test.describe("TC-66 源码插件生命周期", () => {
     const pluginPage = new PluginPage(page);
     await pluginPage.gotoManage();
     await expect(page).toHaveURL(/\/system\/plugin$/);
-    await expect(page).toHaveTitle("插件管理 - Lina");
+    await expect(page).toHaveTitle("插件管理 - Practice");
     await pluginPage.expectSidebarMenuHidden("插件查询");
     await pluginPage.expectSidebarMenuHidden("用户查询");
   });

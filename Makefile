@@ -1,9 +1,9 @@
-# Lina Admin - Root Makefile
+# Practice Admin - Root Makefile
 # ===========================
 
-BACKEND_DIR   := apps/lina-core
-FRONTEND_DIR  := apps/lina-vben
-PID_DIR       := /tmp/lina-pids
+BACKEND_DIR   := apps/practice-core
+FRONTEND_DIR  := apps/practice-vben
+PID_DIR       := /tmp/practice-pids
 BACKEND_PID   := $(PID_DIR)/backend.pid
 FRONTEND_PID  := $(PID_DIR)/frontend.pid
 BACKEND_PORT  := 8080

@@ -2,16 +2,16 @@
 
 > 当前仓库已完成**第一期：源码插件底座**。本节用于说明已交付范围；后续 checklist 继续作为 `package/wasm`、多节点热更新与开发者工具的路线图。
 
-- [x] 0.1 新增 `apps/lina-plugins/plugin-demo/` 示例目录、`plugin.yaml` 与插件资源约定
+- [x] 0.1 新增 `apps/practice-plugins/plugin-demo/` 示例目录、`plugin.yaml` 与插件资源约定
 - [x] 0.2 新增 `sys_plugin` 与 `plugin_demo_login_audit`，并仅为宿主 `sys_*` 表生成 DAO/DO/Entity
 - [x] 0.3 实现源码插件扫描、注册表同步、启用/禁用 API 与插件管理页，源码插件默认作为随宿主编译的已集成插件管理
-- [x] 0.4 实现 `plugin-demo` 登录成功审计链路、插件页面/Slot 挂载与菜单联动隐藏，且插件特定前后端实现收敛在 `apps/lina-plugins/plugin-demo/`
+- [x] 0.4 实现 `plugin-demo` 登录成功审计链路、插件页面/Slot 挂载与菜单联动隐藏，且插件特定前后端实现收敛在 `apps/practice-plugins/plugin-demo/`
 - [x] 0.5 新增并补齐 `TC0066-source-plugin-lifecycle` 与插件管理 POM，覆盖 source plugin 的 sync/enable/disable、编译整合与 slot 渲染/隐藏
 - [x] 0.6 完成 source plugin 的免安装闭环、首批通用 Hook/Slot 与一期验收收口；后续进入 `package/wasm` 与多节点热更新阶段
 
 ## 第一期当前落地快照（2026-04-06）
 
-- [x] 建立 `apps/lina-plugins/<plugin-id>/` 目录规范，并要求 `plugin-demo` 的插件特定前后端实现收敛在插件目录维护
+- [x] 建立 `apps/practice-plugins/<plugin-id>/` 目录规范，并要求 `plugin-demo` 的插件特定前后端实现收敛在插件目录维护
 - [x] 落地源码插件发现、同步、启用/禁用、菜单隐藏与登录成功 Hook 示例，源码插件默认不走安装/卸载流程
 - [x] 将 `plugin-demo` 后端示例收敛到插件目录内的 Go 源码实现，并通过构建期静态注册表接入宿主
 - [x] 提供 `plugin-demo` 前端页面与 Slot 源码，并通过宿主通用运行时页/Slot 装载器挂载
@@ -21,7 +21,7 @@
 ## 1. 契约与元数据底座
 
 - [ ] 1.1 定义 `plugin.yaml` 清单 schema、版本策略、兼容矩阵与宿主校验流程
-- [ ] 1.2 规划 `apps/lina-plugins/<plugin-id>/` 标准目录结构，并补齐源码插件脚手架模板
+- [ ] 1.2 规划 `apps/practice-plugins/<plugin-id>/` 标准目录结构，并补齐源码插件脚手架模板
 - [ ] 1.3 新增插件元数据 SQL 方案，落地 `sys_plugin`、`sys_plugin_release`、`sys_plugin_migration`、`sys_plugin_resource_ref`、`sys_plugin_node_state` 等基础表
 - [ ] 1.4 基于新增表生成 DAO/DO/Entity，并建立插件注册、生命周期、资源引用、迁移记录的后端服务骨架
 - [ ] 1.5 定义插件管理后台 API、DTO、管理页面信息结构以及状态机枚举
@@ -36,7 +36,7 @@
 
 ## 3. 第一期：治理接入与扩展点发布
 
-- [x] 3.1 扩展菜单、角色与权限链路，使插件菜单和插件权限复用 Lina 通用治理模块
+- [x] 3.1 扩展菜单、角色与权限链路，使插件菜单和插件权限复用 Practice 通用治理模块
 - [x] 3.2 建立宿主后端 Hook 总线，发布首批认证与插件生命周期 Hook，并实现失败隔离与执行观测
 - [x] 3.3 建立宿主前端 Slot 注册表，发布首批布局与工作台 Slot，并实现加载失败降级机制
 - [x] 3.4 完成插件禁用、重启用及运行时插件卸载时的菜单隐藏、权限失效、角色关系保留与资源清理联动
@@ -80,7 +80,7 @@
 
 ## Feedback
 
-- [x] **FB-1**: `gf gen dao` 只处理宿主 `sys_*` 数据表，插件私有 `plugin_*` 表不再生成到 `lina-core` 的 DAO/DO/Entity
+- [x] **FB-1**: `gf gen dao` 只处理宿主 `sys_*` 数据表，插件私有 `plugin_*` 表不再生成到 `practice-core` 的 DAO/DO/Entity
 - [x] **FB-2**: 合并 `011-plugin-framework.sql` 与 `012-plugin-lifecycle-state.sql`，同一迭代只保留 1 个 SQL 文件
 - [x] **FB-3**: 在项目开发规范文档中明确“宿主 `manifest/sql/` 目录下同一迭代只保留 1 个版本 SQL 文件”
 - [x] **FB-4**: 精简 `011-plugin-framework.sql` 的表结构变更逻辑，插件一期按新功能处理，仅保留 `CREATE TABLE`，去掉冗余结构 SQL
