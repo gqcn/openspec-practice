@@ -1,4 +1,10 @@
-## ADDED Requirements
+# Dept Management
+
+## Purpose
+
+定义部门管理模块的树形查询、创建、更新、删除和关联用户能力，确保组织结构能够被后台一致维护并支持其他业务模块引用。
+
+## Requirements
 
 ### Requirement: 部门列表查询
 系统 SHALL 提供部门的树形列表查询接口（不分页）。
@@ -154,7 +160,7 @@
 #### Scenario: 初始化部门结构
 - **WHEN** 执行 v0.2.0 数据库迁移脚本
 - **THEN** 创建以下部门结构：
-  - OpenSpec科技（根部门，id=1）
+  - Lina科技（根部门，id=1）
     - 研发部门（id=2）
     - 市场部门（id=3）
     - 测试部门（id=4）

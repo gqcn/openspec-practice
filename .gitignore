@@ -9,11 +9,12 @@
 **/.DS_Store
 assets/
 .aiprompt.zh.md
+.codex/config.toml
 temp/
 
 
 # Backend
-apps/practice-core/temp/
+apps/lina-core/temp/
 
 # Frontend
 **/node_modules/

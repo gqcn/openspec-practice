@@ -1,31 +1,61 @@
-## ADDED Requirements
+# Server Monitor
+
+## Purpose
+
+定义服务器监控数据的采集、存储、清理与展示行为，确保系统能够持续观察各节点的运行状态并支持排障与容量分析。
+
+## Requirements
 
 ### Requirement: 服务器指标定时采集
 
-系统 SHALL 在每个 OpenSpec-Practice 服务节点上启动定时任务，周期性采集本机服务器指标并写入数据库。采集频率默认 30 秒，可通过配置调整。
+系统 SHALL 在每个 Lina 服务节点上启动定时任务，周期性采集本机服务器指标并写入数据库。采集频率默认 30 秒，可通过配置调整。
 
 #### Scenario: 定时采集写入数据库
 - **WHEN** 定时任务触发（默认每 30 秒）
 - **THEN** 系统通过 gopsutil 采集当前节点的 CPU、内存、磁盘、网络流量指标，连同 Go 运行时信息和节点标识（hostname + IP），以 JSON 格式写入 `sys_server_monitor` 表的一条记录
 
 #### Scenario: 服务启动后立即采集
-- **WHEN** OpenSpec-Practice 服务启动
+- **WHEN** Lina 服务启动
 - **THEN** 系统立即执行一次指标采集并写入数据库，不等待第一个定时周期
 
 #### Scenario: 旧数据自动清理
 - **WHEN** 定时采集任务执行时
 - **THEN** 系统同时清理超过 1 小时的历史监控数据记录
 
+#### Scenario: Clean up expired records (K8S/dynamic environments)
+- **GIVEN** the monitor collection interval is N seconds
+- **WHEN** the cleanup cron job runs
+- **THEN** the system SHALL delete records where `updated_at` < (now - N * retention_multiplier)
+- **AND** the default retention_multiplier SHALL be 5
+
+**Note:** In K8S container environments, pod IPs change on each deployment, and old pods may no longer exist. Without cleanup, stale records accumulate indefinitely, degrading query performance and wasting storage.
+
+### Requirement: Monitor Configuration
+
+The system SHALL support configurable monitoring parameters.
+
+#### Scenario: Configure collection interval
+- **GIVEN** the configuration file contains `monitor.intervalSeconds`
+- **WHEN** the service starts
+- **THEN** the system SHALL use the configured interval
+- **OR** default to 30 seconds if not configured
+
+#### Scenario: Configure retention multiplier
+- **GIVEN** the configuration file contains `monitor.retentionMultiplier`
+- **WHEN** the cleanup job runs
+- **THEN** the system SHALL use the configured multiplier
+- **OR** default to 5 if not configured
+
 ### Requirement: 多节点支持
 
-系统 SHALL 支持多个 OpenSpec-Practice 服务节点独立采集并上报监控数据，每个节点仅采集自身指标。
+系统 SHALL 支持多个 Lina 服务节点独立采集并上报监控数据，每个节点仅采集自身指标。
 
 #### Scenario: 多节点数据隔离
-- **WHEN** Node A 和 Node B 同时运行 OpenSpec-Practice 服务
+- **WHEN** Node A 和 Node B 同时运行 Lina 服务
 - **THEN** 数据库中存在两个节点各自的监控记录，通过 node_name（hostname）和 node_ip 字段区分
 
 #### Scenario: 新增节点自动上报
-- **WHEN** 在新服务器上部署并启动 OpenSpec-Practice 服务
+- **WHEN** 在新服务器上部署并启动 Lina 服务
 - **THEN** 该节点自动开始采集自身指标并写入数据库，无需额外配置
 
 ### Requirement: 服务监控 API

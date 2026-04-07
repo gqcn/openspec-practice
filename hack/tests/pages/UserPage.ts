@@ -8,6 +8,18 @@ export class UserPage {
     return this.page.locator('[role="dialog"]');
   }
 
+  /** User drawer role combobox */
+  private get roleCombobox() {
+    return this.drawer.getByRole('combobox', { name: '角色', exact: true }).first();
+  }
+
+  /** User drawer role select wrapper */
+  private get roleSelect() {
+    return this.roleCombobox
+      .locator('xpath=ancestor::*[contains(@class,"ant-select")]')
+      .first();
+  }
+
   async goto() {
     await this.page.goto('/system/user');
     await this.page.waitForLoadState('networkidle');
@@ -239,5 +251,88 @@ export class UserPage {
     const text = await pager.textContent();
     const match = text?.match(/(\d+)/);
     return match ? parseInt(match[1], 10) : 0;
+  }
+
+  /** Select roles in the user drawer */
+  async selectRoles(roleNames: string[]) {
+    await this.roleCombobox.waitFor({ state: 'visible', timeout: 5000 });
+
+    for (const roleName of roleNames) {
+      await this.roleCombobox.click();
+      await this.page.waitForTimeout(300);
+      const option = this.page
+        .locator('.ant-select-dropdown')
+        .filter({ has: this.page.getByText(roleName, { exact: true }) })
+        .getByText(roleName, { exact: true })
+        .last();
+      await option.waitFor({ state: 'visible', timeout: 5000 });
+      await option.click();
+      await this.page.waitForTimeout(300);
+    }
+  }
+
+  /** Get visible role names from user list table */
+  async getRoleNames(username: string): Promise<string> {
+    await this.fillSearchField('用户账号', username);
+    await this.clickSearch();
+    const row = this.page.locator('.vxe-body--row', { hasText: username }).first();
+    const roleCell = row.locator('td[field="roleNames"] .vxe-cell');
+    return (await roleCell.textContent()) || '';
+  }
+
+  /** Get role count from user drawer */
+  async getSelectedRoleCount(): Promise<number> {
+    const roleSelect = this.roleSelect;
+    // Ant Design multi-select shows selected items as tags
+    const selectedTags = roleSelect.locator('.ant-select-selection-item');
+    return await selectedTags.count();
+  }
+
+  /** Create user with roles */
+  async createUserWithRoles(
+    username: string,
+    password: string,
+    nickname: string,
+    roleNames: string[],
+  ) {
+    await this.page.getByRole('button', { name: /新\s*增/ }).click();
+    await this.drawer.waitFor({ state: 'visible', timeout: 5000 });
+
+    await this.drawer.getByPlaceholder('请输入用户名').fill(username);
+    await this.drawer.getByPlaceholder('请输入密码').fill(password);
+    await this.drawer.getByPlaceholder('请输入昵称').fill(nickname);
+
+    // Select roles
+    await this.selectRoles(roleNames);
+
+    await this.drawer.getByRole('button', { name: /确\s*认/ }).click();
+    await this.page.waitForLoadState('networkidle');
+    await this.drawer.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+    await this.page.waitForTimeout(500);
+  }
+
+  /** Edit user's roles */
+  async editUserRoles(username: string, roleNames: string[]) {
+    await this.fillSearchField('用户账号', username);
+    await this.clickSearch();
+
+    await this.page.getByRole('button', { name: /编\s*辑/ }).first().click();
+    await this.drawer.waitFor({ state: 'visible', timeout: 5000 });
+
+    // Clear existing roles first by clicking clear button
+    const roleSelect = this.roleSelect;
+    const clearBtn = roleSelect.locator('.ant-select-clear');
+    if (await clearBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
+      await clearBtn.click();
+      await this.page.waitForTimeout(300);
+    }
+
+    // Select new roles
+    await this.selectRoles(roleNames);
+
+    await this.drawer.getByRole('button', { name: /确\s*认/ }).click();
+    await this.page.waitForLoadState('networkidle');
+    await this.drawer.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+    await this.page.waitForTimeout(500);
   }
 }

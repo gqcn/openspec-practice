@@ -1,10 +1,10 @@
 # 项目概述
 
-`OpenSpec-Practice` 是一个使用 `OpenSpec` 规范进行实践的 `Go` 语言管理后台系统，采用前后端分离架构。
+`Lina`是一个`Go`语言管理后台系统，采用前后端分离架构。
 
 - **前端**: `Vben5 + Vue 3 + Ant Design Vue + TypeScript（pnpm monorepo）`
 - **后端**: `GoFrame + MySQL + JWT`
-- **参考项目**: `/Users/john/Workspace/gitee/dapppp/ruoyi-plus-vben5`（前端样式和功能交互参考）
+- **参考项目**: `/Users/john/Workspace/github/imdap/ruoyi-plus-vben5`（前端样式和功能交互参考）
 
 ## 默认账号
 
@@ -15,7 +15,7 @@
 
 ```text
 apps/                → MonoRepo项目目录
-  practice-core/     → GoFrame框架实现的后端源码
+  lina-core/         → GoFrame框架实现的后端源码
     api/             → 请求/响应 DTO（g.Meta 路由定义）
     internal/        → 后端核心代码实现
       cmd/           → 服务启动 & 路由注册
@@ -30,7 +30,7 @@ apps/                → MonoRepo项目目录
       config/        → 后端配置文件
       sql/           → DDL + Seed DML（版本 SQL 文件）
         mock-data/   → Mock 演示/测试数据（不随生产部署）
-  practice-vben/     → Vben5 前端（pnpm monorepo）
+  lina-vben/         → Vben5 前端（pnpm monorepo）
     apps/web-antd/   → 主应用（Ant Design Vue）
     packages/        → 共享库（@core, effects, stores, utils 等）
 hack/                → 项目脚本及测试用例文件
@@ -47,19 +47,23 @@ openspec/            → OpenSpec相关文档
 ### 开发环境
 
 ```bash
-make dev       # 启动前后端（前端:5666, 后端:8080）
-make stop      # 停止所有服务
-make status    # 查看服务状态
-make test      # 运行完整E2E测试
-make init      # 初始化数据库（DDL + Seed 数据）
-make mock      # 加载 Mock 演示数据（需先执行 init）
-make up        # AI 生成 commit message 并推送
+make dev                         # 启动前后端（前端:5666, 后端:8080）
+make stop                        # 停止所有服务
+make status                      # 查看服务状态
+make test                        # 运行完整E2E测试
+make init                        # 初始化数据库（DDL + Seed 数据）
+make mock                        # 加载 Mock 演示数据（需先执行 init）
+make up                          # 默认用 claude 生成 commit message 并推送
+make up tool=codex               # 使用 codex 生成 commit message 并推送
+make up t=codex                  # tool 的短别名
+make up tool=codex               # codex 默认模型为 gpt-5.1-codex-mini
+make up tool=codex model=gpt-5.2 # 指定 AI 工具和模型（兼容 m=...）
 ```
 
 ### 后端
 
 ```bash
-cd apps/practice-core
+cd apps/lina-core
 go run main.go          # 运行
 make build              # 构建
 make dao                # 生成 DAO/DO/Entity（修改 SQL 后）
@@ -69,9 +73,9 @@ make ctrl               # 生成控制器骨架（修改 API 定义后）
 ### 前端
 
 ```bash
-cd apps/practice-vben
+cd apps/lina-vben
 pnpm install                   # 安装依赖
-pnpm -F @practice/web-antd dev # 开发模式
+pnpm -F @lina/web-antd dev     # 开发模式
 pnpm run build                 # 构建
 ```
 
@@ -95,13 +99,13 @@ pnpm report            # 查看 HTML 报告
 **执行流程**：
 1. 通过`/opsx:explore`斜杠指令在给定需求描述的前提下进行探索式对话，分析问题、设计方案、评估风险。
 2. 当探索式对话结束，形成清晰的解决方案时，通过`/opsx:propose`斜杠指令将其转化为正式的`OpenSpec`变更提案文档。命令形如`/opsx:propose feature-name`，其中`feature-name`为当前变更的描述性名称（使用`kebab-case`格式，如`user-auth`、`data-export`）。随后会在`openspec/changes`目录下会自动生成一个新的变更文件夹，包含增量规范系列文档(`spec/`)、技术实现方案(`design.md`)、变更提案与思路(`proposal.md`)和实现任务清单(`tasks.md`)。
-3. 随后执行`/opsx:apply`开始按照`tasks.md`中的任务清单逐条执行，完成代码实现、测试、文档更新等工作。**每个任务完成后会自动调用`/openspec-review`技能进行代码和规范审查**。其中如果涉及前端页面的功能，那么都需要创建`e2e`端到端测试用例，并且在执行过程中自动运行测试用例，确保功能实现的正确性。
-4. 用户反馈的问题或者改进点，需要调用`/openspec-feedback`技能进行修复和验证，并更新相关`OpenSpec`文档。**每个反馈任务完成后会自动调用`/openspec-review`技能进行审查**。
-5. 用户确认本次迭代功能已完成没有问题后，则执行`/opsx:archive`斜杠指令将本次变更归档。**归档前会自动调用`/openspec-review`技能进行全面的变更审查**，确保代码质量和规范遵循。
+3. 随后执行`/opsx:apply`开始按照`tasks.md`中的任务清单逐条执行，完成代码实现、测试、文档更新等工作。任务完成后需要调用`/openspec-review`技能进行代码和规范审查。如果涉及前端页面交互的功能，那么都需要创建`e2e`测试用例，并且在执行过程中自动运行测试用例，确保功能实现的正确性。
+4. 用户反馈的问题或者改进点，需要调用`/openspec-feedback`技能进行修复和验证，并更新相关`OpenSpec`文档。任务完成后需要调用`/openspec-review`技能进行审查。
+5. 用户确认本次迭代功能已完成没有问题后，则执行`/opsx:archive`斜杠指令将本次变更归档。归档前需要调用`/openspec-review`技能进行全面的变更审查，确保代码质量和规范遵循。
 
 **关键规则**：
-- 当用户报告问题缺陷/改进建议时（无论中文或英文），如果当前项目存在活跃的`OpenSpec`变更，那么必须调用`openspec-feedback`技能。
-- 审查技能`/openspec-review`会自动在以下节点触发：`/opsx:apply`任务完成后、`/opsx:feedback`任务完成后、`/opsx:archive`归档前。用户也可以随时手动调用进行审查。
+- 当用户报告问题缺陷/改进建议时（无论中文或英文），如果当前项目存在活跃的`OpenSpec`变更，那么必须调用`openspec-feedback`技能。**无论反馈内容是否与当前活跃迭代的主要功能相关，都必须追加到当前活跃迭代中**，便于统一管理和归档。
+- 审查技能`/openspec-review`自动在以下节点触发：`/opsx:apply`任务完成后、`/opsx:feedback`任务完成后、`/opsx:archive`归档前。
 
 # 架构设计规范
 
@@ -164,6 +168,7 @@ pnpm report            # 查看 HTML 报告
 ### SQL文件管理规范
 - **SQL文件命名规范**：数据库变更`SQL`文件采用`{序号}-{当前迭代名称}.sql`格式命名，存放在 `manifest/sql/` 目录下。其中序号为三位数字（如`001`、`002`），服务升级时按序号顺序执行即可完成数据库迁移。当前迭代若不涉及数据库变更，则不用生成该迭代的`sql`文件。
 - **SQL文件版本管理**：每次迭代应新建`SQL`文件来维护数据库变更，而非修改旧迭代创建的`SQL`文件。例如：`001-project-init.sql`为旧版本迭代文件，当前迭代应新建如`008-user-auth.sql`而非修改`001-project-init.sql`。仅在用户明确要求时才允许修改旧迭代`SQL`文件。
+- **同迭代单文件原则**：宿主 `manifest/sql/` 目录下，同一个业务迭代只保留 **1 个** 版本`SQL`文件，不允许在同一迭代中拆分出多个编号不同但语义同属一次迭代的宿主`SQL`文件。若该迭代后续继续发生数据库变更，应继续追加或整理到当前迭代对应的同一个`SQL`文件中，而不是再新增第二个同迭代`SQL`文件。
 - **SQL数据分类管理**：迭代`SQL`文件（如 `002-dict-dept-post.sql`）中只允许包含`DDL`（建表/改表）和 `Seed DML`（系统运行所必需的初始化数据，如字典类型、管理员账号等）。演示/测试用的`Mock`数据（如测试用户、演示部门/岗位等）必须放到 `manifest/sql/mock-data/` 目录下的独立`SQL`文件中，文件名以数字前缀控制执行顺序（如 `01_mock_depts.sql`、`02_mock_posts.sql`）。
 
 ### 接口层实现要求
@@ -172,6 +177,8 @@ pnpm report            # 查看 HTML 报告
 
 - **接口文件拆解**：在功能模型中，不要将该功能模块的所有的接口都定义到一个`Go`文件中，而应当按照把不同的接口用途拆解到不同的`Go`文件中。例如：用户管理模块中，用户列表查询接口、用户详情接口、用户创建接口等都应该拆解到不同的`Go`文件中，这样可以避免单个`Go`文件过大，导致可读性和维护性变差。
 - **接口文档标签规范**：所有`API`定义的结构体必须包含完善的文档标签，确保自动生成的`OpenAPI/Swagger`文档内容清晰、准确、可用。具体要求如下：
+  - **输入参数标签统一使用`json`**：所有输入 DTO（请求结构体）的字段统一使用 `json:"fieldName"` 声明参数名，包括路径参数、Query 参数和请求体字段，禁止在输入结构体中混用 `p` 与 `json` 标签
+  - **输出参数继续使用`json`**：所有输出 DTO（响应结构体）的字段继续使用 `json:"fieldName"` 标签，保持响应序列化和文档一致性
   - **`g.Meta`必须包含`dc`标签**：描述该接口的完整功能和使用场景，不是简单重复`summary`，而是补充说明业务逻辑、约束条件、使用场景等。例如：`dc:"分页查询用户列表，支持按用户名、手机号、状态等条件筛选，返回用户基本信息及关联的部门和岗位名称"`
   - **所有输入输出字段必须包含`dc`标签**：对字段含义进行清晰描述，包括取值说明、业务规则、关联关系等。例如：`dc:"部门ID，0表示查询所有用户"` 而非简单的 `dc:"部门ID"`
   - **所有输入输出字段必须包含`eg`标签**：提供真实可用的示例值，方便接口调试和理解。例如：`eg:"admin"`、`eg:"1"`、`eg:"2025-01-01"`
@@ -186,19 +193,56 @@ pnpm report            # 查看 HTML 报告
 - **文件命名规范**：`service/`目录下每个组件（子目录）的源文件必须以组件名作为前缀，使用下划线`_`分割子模块。例如：`config`组件下的文件应命名为`config.go`（主文件）、`config_session.go`、`config_jwt.go`、`config_upload.go`等；`file`组件下应命名为`file.go`、`file_storage.go`、`file_storage_local.go`等。禁止使用无前缀的子模块文件名（如直接命名为`session.go`、`storage.go`）
 - **子模块拆分**：同一`service`组件下不同子模块的业务逻辑必须拆分到独立的`Go`文件中实现，不要将所有逻辑都写在单个文件中。例如：`config`组件应按配置分组拆分为`config_jwt.go`、`config_session.go`、`config_upload.go`等，每个文件只负责一个子模块的配置读取逻辑
 - **定时任务管理**：所有定时任务（`cron job`）必须在`service/cron`独立组件中统一管理，禁止在`cmd/`或其他`service`组件中直接编写定时任务逻辑。`cron`组件提供统一的`Start(ctx)`入口方法，由`cmd`层一次性调用启动所有定时任务。每个定时任务的具体实现拆分到独立文件中（如`cron_session.go`、`cron_servermon.go`），使用`GoFrame`的`gcron`组件注册定时任务
+- **定时任务解耦规范**：定时任务的具体业务逻辑必须在对应业务模块中实现，`cron`模块只负责任务注册和调度。例如：监控数据清理逻辑封装在`servermon.CleanupStale()`方法中，在线会话清理逻辑封装在`session.CleanupInactive()`方法中，`cron`模块只负责调用这些业务方法。禁止在`cron`模块中直接操作数据库或编写业务逻辑
 - **上下文管理**：第一个参数始终传入 `ctx context.Context`
 - **数据库操作**：
   - **数据交互**：与数据库交互时，必须使用`DO`对象，不使用 `g.Map`来传递`Data`参数
   - **事务管理**：使用 `dao.Xxx.Transaction()`闭包处理多步操作，该方法支持嵌套事务，其中`Xxx`为对应的`Dao`对象名称
   - **跨数据库兼容**：所有数据库操作必须使用跨数据库类型的通用语法，禁止使用特定数据库的内置函数（如`MySQL`的 `FIND_IN_SET`、`GROUP_CONCAT`、`IF()`，`PostgreSQL`的 `ANY(ARRAY[...])`等）。例如对于层级数据（如部门树）的递归查询，应通过应用层迭代查询实现：先通过 `parent_id` 逐层查询收集所有子级`ID`，再使用 `WHERE IN` 进行批量查询，而非依赖数据库特有的递归语法
 
-### GoFrame 软删除与时间维护规范
+### 控制器层实现要求
 
-GoFrame v2 提供了自动化的软删除和时间维护特性，**必须正确理解并使用**，避免编写冗余代码。
+控制器层代码（`internal/controller/`）必须遵循以下模式：
+
+- **依赖注入**：所有控制器依赖的`service`必须在控制器结构体中定义为字段，在`NewV1()`构造函数中初始化。**禁止在方法内部临时调用`service.New()`创建实例**。
+
+  ```go
+  // 错误：在方法内部临时创建 service 实例
+  func (c *ControllerV1) GetInfo(ctx context.Context, req *v1.GetInfoReq) (res *v1.GetInfoRes, err error) {
+      roleSvc := role.New()  // 错误！
+      menuSvc := menu.New()  // 错误！
+      // ...
+  }
+
+  // 正确：service 作为控制器字段，在构造函数中初始化
+  type ControllerV1 struct {
+      userSvc *usersvc.Service // user service
+      roleSvc *role.Service    // role service
+      menuSvc *menu.Service    // menu service
+  }
+
+  func NewV1() userapi.IUserV1 {
+      return &ControllerV1{
+          userSvc: usersvc.New(),
+          roleSvc: role.New(),
+          menuSvc: menu.New(),
+      }
+  }
+
+  func (c *ControllerV1) GetInfo(ctx context.Context, req *v1.GetInfoReq) (res *v1.GetInfoRes, err error) {
+      roleNames, err := c.roleSvc.GetUserRoleNames(ctx, user.Id)  // 正确！
+      // ...
+  }
+  ```
+- **控制器文件结构**：每个控制器的`_new.go`文件定义控制器结构体和构造函数，其他文件实现具体的接口方法
+
+### 软删除与时间维护规范
+
+`GoFrame`框架提供了自动化的软删除和时间维护特性，**必须正确理解并使用**，避免编写冗余代码。
 
 #### 自动时间维护
 
-当数据表包含 `created_at`、`updated_at`、`deleted_at` 字段时，GoFrame 会自动处理：
+当数据表包含 `created_at`、`updated_at`、`deleted_at` 字段时，`GoFrame`会自动处理：
 
 | 字段 | 自动行为 |
 |------|---------|
@@ -210,14 +254,14 @@ GoFrame v2 提供了自动化的软删除和时间维护特性，**必须正确�
 
 1. **禁止手动设置时间字段**：
    ```go
-   // ❌ 错误：手动设置 created_at 和 updated_at
+   // 错误：手动设置 created_at 和 updated_at
    dao.User.Ctx(ctx).Data(do.User{
        Name:      "john",
        CreatedAt: gtime.Now(),  // 冗余！框架会自动处理
        UpdatedAt: gtime.Now(),  // 冗余！框架会自动处理
    }).Insert()
 
-   // ✅ 正确：让框架自动处理
+   // 正确：让框架自动处理
    dao.User.Ctx(ctx).Data(do.User{
        Name: "john",
    }).Insert()
@@ -225,13 +269,13 @@ GoFrame v2 提供了自动化的软删除和时间维护特性，**必须正确�
 
 2. **禁止手动添加 `WhereNull(cols.DeletedAt)` 条件**：
    ```go
-   // ❌ 错误：手动添加软删除条件
+   // 错误：手动添加软删除条件
    dao.User.Ctx(ctx).
        Where(do.User{Status: 1}).
        WhereNull(cols.DeletedAt).  // 冗余！框架会自动添加
        Scan(&list)
 
-   // ✅ 正确：框架自动添加 deleted_at IS NULL
+   // 正确：框架自动添加 deleted_at IS NULL
    dao.User.Ctx(ctx).
        Where(do.User{Status: 1}).
        Scan(&list)
@@ -242,11 +286,11 @@ GoFrame v2 提供了自动化的软删除和时间维护特性，**必须正确�
 当表存在 `deleted_at` 字段时，`Delete()` 方法会自动转为软删除（`UPDATE SET deleted_at = NOW()`）：
 
 ```go
-// ✅ 正确：使用 Delete() 方法，框架自动处理软删除
+// 正确：使用 Delete() 方法，框架自动处理软删除
 dao.User.Ctx(ctx).Where(do.User{Id: id}).Delete()
 // 实际执行: UPDATE `sys_user` SET `deleted_at`=NOW() WHERE `id`=?
 
-// ❌ 错误：手动 Update 设置 deleted_at
+// 错误：手动 Update 设置 deleted_at
 dao.User.Ctx(ctx).
     Where(do.User{Id: id}).
     Data(do.User{DeletedAt: gtime.Now()}).  // 冗余！
@@ -263,10 +307,6 @@ dao.SysDictType.Ctx(ctx).Where(do.SysDictType{Id: id}).Delete()
 // 实际执行: DELETE FROM `sys_dict_type` WHERE `id`=?
 ```
 
-**本项目约定**：
-- **用户、部门、岗位、通知、系统配置**：使用软删除（表有 `deleted_at` 字段）
-- **字典类型、字典数据**：使用硬删除（表有 `deleted_at` 字段，但业务需要物理删除）
-
 ## 前端代码规范
 
 - 路径别名 `#/*` 指向 `./src/*`
@@ -280,7 +320,7 @@ dao.SysDictType.Ctx(ctx).Where(do.SysDictType{Id: id}).Delete()
 
 ## E2E测试规范
 
-- 测试用例必须要完整覆盖业务模块的各项操作，保证功能的完整性和可用性
+- 测试用例必须要完整覆盖业务模块的各项操作（如增删改查等操作），保证功能的完整性和可用性
 - 所有的用例需要在`tasks.md`中有工作记录，并且使用`openspec-e2e`技能生成和管理对应的测试用例
 - 修复`bug`或新增功能涉及**用户可观察行为变化**时，必须编写或更新对应的`E2E`测试用例
 - 修改完成后必须运行相关`E2E`测试并确认通过，再标记任务完成
@@ -305,5 +345,3 @@ dao.SysDictType.Ctx(ctx).Where(do.SysDictType{Id: id}).Delete()
 5. **图标使用**: 使用 `IconifyIcon` 组件（来自 `@vben/icons`），图标名使用`Iconify`格式（如 `ant-design:inbox-outlined`）
 
 开发新页面前，**必须先查看参考项目中对应页面的实现**，确保`UI`和交互保持一致。
-
-

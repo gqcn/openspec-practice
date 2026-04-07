@@ -9,7 +9,7 @@ const xlsxReadFile = (XLSX as any).readFile || (XLSX as any).default?.readFile;
 const xlsxUtils = (XLSX as any).utils || (XLSX as any).default?.utils;
 
 test.describe('TC0056 字典管理导出', () => {
-  const tempDir = '/tmp/practice-e2e-dict-export';
+  const tempDir = '/tmp/lina-e2e-dict-export';
 
   test.beforeAll(() => {
     if (!fs.existsSync(tempDir)) {

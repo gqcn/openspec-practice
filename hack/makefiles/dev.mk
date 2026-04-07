@@ -1,17 +1,17 @@
-# OpenSpec-Practice Development Server Targets
-# =============================================
+# Lina Development Server Targets
+# ================================
 
 ## dev: 启动前后端开发服务器
 .PHONY: dev
 dev: stop
 	@mkdir -p $(PID_DIR)
-	@> /tmp/practice-core.log
-	@> /tmp/practice-vben.log
+	@> /tmp/lina-core.log
+	@> /tmp/lina-vben.log
 	@echo "正在重启服务..."
-	@cd $(BACKEND_DIR) && go build -o temp/bin/practice . || { echo "后端编译失败"; exit 1; }
-	@cd $(BACKEND_DIR) && ./temp/bin/practice >> /tmp/practice-core.log 2>&1 & echo $$! > $(BACKEND_PID)
+	@cd $(BACKEND_DIR) && go build -o temp/bin/lina . || { echo "后端编译失败"; exit 1; }
+	@nohup sh -c 'cd "$(BACKEND_DIR)" && exec ./temp/bin/lina' >> /tmp/lina-core.log 2>&1 < /dev/null & echo $$! > $(BACKEND_PID)
 	@sleep 1
-	@cd $(FRONTEND_DIR) && npx turbo run dev --filter=@practice/web-antd >> /tmp/practice-vben.log 2>&1 & echo $$! > $(FRONTEND_PID)
+	@nohup sh -c 'cd "$(FRONTEND_DIR)" && exec npx turbo run dev --filter=@lina/web-antd' >> /tmp/lina-vben.log 2>&1 < /dev/null & echo $$! > $(FRONTEND_PID)
 	@sleep 4
 	@make status
 
@@ -59,21 +59,21 @@ stop:
 .PHONY: status
 status:
 	@echo ""
-	@echo "╔════════════════════════════════════════════════╗"
-	@echo "║      OpenSpec-Practice - Status                ║"
-	@echo "╠════════════════════════════════════════════════╣"
+	@echo "╔══════════════════════════════════════════════╗"
+	@echo "║           Lina Admin - Status                ║"
+	@echo "╠══════════════════════════════════════════════╣"
 	@if lsof -ti :$(BACKEND_PORT) >/dev/null 2>&1; then \
-		echo "║  后端: ✓ 运行中  http://localhost:$(BACKEND_PORT)        ║"; \
+		echo "║  后端: ✓ 运行中  http://localhost:$(BACKEND_PORT)       ║"; \
 	else \
-		echo "║  后端: ✗ 未运行  (端口 $(BACKEND_PORT))                  ║"; \
+		echo "║  后端: ✗ 未运行  (端口 $(BACKEND_PORT))                 ║"; \
 	fi
 	@if lsof -ti :$(FRONTEND_PORT) >/dev/null 2>&1; then \
-		echo "║  前端: ✓ 运行中  http://localhost:$(FRONTEND_PORT)        ║"; \
+		echo "║  前端: ✓ 运行中  http://localhost:$(FRONTEND_PORT)       ║"; \
 	else \
-		echo "║  前端: ✗ 未运行  (端口 $(FRONTEND_PORT))                  ║"; \
+		echo "║  前端: ✗ 未运行  (端口 $(FRONTEND_PORT))                 ║"; \
 	fi
-	@echo "╠════════════════════════════════════════════════╣"
-	@echo "║  后端日志:  /tmp/practice-core.log             ║"
-	@echo "║  前端日志:  /tmp/practice-vben.log             ║"
-	@echo "╚════════════════════════════════════════════════╝"
+	@echo "╠══════════════════════════════════════════════╣"
+	@echo "║  后端日志:  /tmp/lina-core.log               ║"
+	@echo "║  前端日志:  /tmp/lina-vben.log               ║"
+	@echo "╚══════════════════════════════════════════════╝"
 	@echo ""

@@ -1,4 +1,10 @@
-## ADDED Requirements
+# Post Management
+
+## Purpose
+
+定义岗位管理模块的查询、维护、部门关联和选项读取行为，确保岗位数据能够与组织结构和用户管理能力稳定协同。
+
+## Requirements
 
 ### Requirement: 岗位列表查询
 系统 SHALL 提供岗位的分页列表查询接口，支持按部门过滤。
@@ -153,7 +159,7 @@
 #### Scenario: 初始化岗位数据
 - **WHEN** 执行 v0.2.0 数据库迁移脚本
 - **THEN** 创建以下岗位数据：
-  - 总经理（code: CEO，dept: OpenSpec科技，sort: 1）
+  - 总经理（code: CEO，dept: Lina科技，sort: 1）
   - 技术总监（code: CTO，dept: 研发部门，sort: 2）
   - 项目经理（code: PM，dept: 研发部门，sort: 3）
   - 开发工程师（code: DEV，dept: 研发部门，sort: 4）
